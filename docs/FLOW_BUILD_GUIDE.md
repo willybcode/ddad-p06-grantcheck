@@ -116,7 +116,30 @@ Wrap the main actions in a **Scope** named `Try`:
   - **Send an email** to yourself.
   - **Terminate** with status `Failed`.
 
-### Test F1 without rclone
+### Option A — automatic local OneDrive folder (preferred)
+
+This is the instructor’s suggested approach and the best extra-credit variant.
+
+1. Let the OneDrive client sync `P06/outbox` and `P06/receipts` to local folders.
+2. Run:
+
+```bash
+.venv/bin/python main.py --scope team --send-report \
+  --outbox /path/to/OneDrive/P06/outbox \
+  --receipts /path/to/OneDrive/P06/receipts
+```
+
+3. Python writes `report_<run_id>.json` directly into the synced outbox.
+4. OneDrive uploads it; the flow writes the Excel row and
+   `receipt_<run_id>.json`; OneDrive downloads the receipt.
+5. Python polls the local receipts folder, validates the receipt, and saves
+   `output/flow_receipt.json`.
+
+This is fully automated when sync is running. The code path is implemented in
+`src/flow_client.py` and tested. The current Linux demo machine has no official
+OneDrive sync client, so the manual bridge below is the fallback.
+
+### Option B — manual bridge (current Linux fallback)
 
 ```bash
 .venv/bin/python main.py --scope team --send-report

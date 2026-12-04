@@ -74,6 +74,7 @@ fallback is documented in section 7.
 | Import the reviewers' export | `.venv/bin/python main.py --scope team --import-reviews <exported.csv>` |
 | Write the tuned R3 outputs (45 days) | `.venv/bin/python main.py --scope team --tuned-late-days 45` |
 | Send/write the run report (F1) | `.venv/bin/python main.py --scope team --send-report` |
+| F1 automatic folder-sync mode | `.venv/bin/python main.py --scope team --send-report --outbox <sync>/P06/outbox --receipts <sync>/P06/receipts` |
 | Validate a downloaded F1 receipt | `.venv/bin/python main.py --scope team --check-receipt output/flow_receipt.json` |
 
 ## 4. Results of the final run
@@ -177,9 +178,12 @@ erDiagram
 - F1: **OneDrive file-drop fallback** — standard `When a file is created`
   trigger; Python writes `report_<run_id>.json` to `P06/outbox`, the flow writes
   the Excel row and `receipt_<run_id>.json` to `P06/receipts`. The HTTP trigger
-  is premium and unavailable. The Python client supports the manual bridge and
-  the HTTP variant. The exact flow actions/expressions are in
-  `docs/FLOW_BUILD_GUIDE.md`.
+  is premium and unavailable. The Python client supports:
+  - **automatic folder-sync mode** (preferred): write directly into a locally
+    synced OneDrive outbox and poll the synced receipts folder;
+  - **manual bridge**: upload the report and download the receipt;
+  - **HTTP**: if a premium URL is available.
+  The exact flow actions/expressions are in `docs/FLOW_BUILD_GUIDE.md`.
 - F2: approval flow (Power Apps V2 trigger → Approvals → write back to the
   list); the app already has the approval-state fields and Refresh button, and
   the guide documents the Create/Respond/Wait pattern.
@@ -227,3 +231,6 @@ the human review is completed.
   app preview works, but data-bound playback must be verified before grading.
 - The Gemini free tier is rate-limited; a 4-second interval is used.
 - Only synthetic course data is sent to Gemini.
+- The local Linux environment has no official OneDrive sync client; the
+  folder-sync mode is ready for a Windows/macOS/synced setup, and the manual
+  bridge is the current demo fallback. The instructor approved this limitation.

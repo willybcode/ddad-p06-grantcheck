@@ -33,11 +33,26 @@ Export it from the maker portal:
 - Excel: upload `templates/project_runs_template.xlsx` as
   `P06/project_runs.xlsx` (table `tblProjectRuns`).
 - Receipts: `/P06/receipts/receipt_<run_id>.json`.
-- Python:
-  `.venv/bin/python main.py --scope team --send-report` writes
-  `output/report_<run_id>.json`.
-- After downloading the receipt:
+- **Automatic folder-sync mode** (preferred; the instructor’s suggestion):
+
+```bash
+.venv/bin/python main.py --scope team --send-report \
+  --outbox /path/to/OneDrive/P06/outbox \
+  --receipts /path/to/OneDrive/P06/receipts
+```
+
+  Python writes into the locally synced outbox; OneDrive uploads; the flow
+  writes the receipt; OneDrive downloads it; Python polls and validates it.
+- **Manual bridge** (current Linux fallback): run
+  `.venv/bin/python main.py --scope team --send-report`, upload
+  `output/report_<run_id>.json` to `P06/outbox`, download the receipt to
+  `output/flow_receipt.json`, then run
   `.venv/bin/python main.py --scope team --check-receipt output/flow_receipt.json`.
+
+The instructor confirmed that the OneDrive solution is different from the
+shared Lists API workaround and can qualify for additional credit if it is
+implemented and demonstrated. A fully automated folder-sync run is preferred;
+the manual bridge is acceptable if clearly documented.
 
 The existing flow `When a file is created (properties only) -> Compose`
 (flow id `4a2ffac9-4153-4b6d-be72-1f1aff718891`) was only a trigger test; build

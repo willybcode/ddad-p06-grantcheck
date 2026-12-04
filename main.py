@@ -17,6 +17,7 @@ from src.flow_client import (
     build_report,
     check_receipt_file,
     send_http,
+    send_via_folder,
     store_receipt,
     write_request,
 )
@@ -100,6 +101,18 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="RECEIPT_JSON",
         help="Validate a downloaded F1 receipt and save output/flow_receipt.json.",
     )
+    parser.add_argument(
+        "--outbox",
+        type=Path,
+        default=None,
+        help="Locally synced OneDrive outbox folder for the automatic folder-sync F1 mode.",
+    )
+    parser.add_argument(
+        "--receipts",
+        type=Path,
+        default=None,
+        help="Locally synced OneDrive receipts folder for the automatic folder-sync F1 mode.",
+    )
     return parser
 
 
@@ -146,14 +159,31 @@ def main(argv: list[str] | None = None) -> int:
         )
         if args.send_report:
             report = build_report(summary)
+            run_path, request_path = write_request(report, args.output_dir)
+            outbox = args.outbox or (
+                Path(os.environ["ONEDRIVE_OUTBOX"]) if os.environ.get("ONEDRIVE_OUTBOX") else None
+            )
+            receipts = args.receipts or (
+                Path(os.environ["ONEDRIVE_RECEIPTS"])
+                if os.environ.get("ONEDRIVE_RECEIPTS")
+                else None
+            )
             flow_url = os.environ.get("FLOW_URL")
-            if flow_url:
+
+            if outbox is not None or receipts is not None:
+                if outbox is None or receipts is None:
+                    print("ERROR: provide both --outbox and --receipts (or both env vars).")
+                    return 1
+                receipt = send_via_folder(report, outbox, receipts)
+                stored = store_receipt(receipt, args.output_dir)
+                print(f"Folder-sync receipt: status={receipt['status']}, alert={receipt['alert']}")
+                print(f"Wrote {stored}")
+            elif flow_url:
                 receipt = send_http(report, flow_url)
                 stored = store_receipt(receipt, args.output_dir)
                 print(f"Flow receipt: status={receipt['status']}, alert={receipt['alert']}")
                 print(f"Wrote {stored}")
             else:
-                run_path, request_path = write_request(report, args.output_dir)
                 print(f"Report written for the manual OneDrive bridge: {run_path}")
                 print(f"Also written as: {request_path}")
                 print("Upload the report to OneDrive P06/outbox, then download the receipt")

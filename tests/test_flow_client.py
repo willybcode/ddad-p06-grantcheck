@@ -10,6 +10,7 @@ from src.flow_client import (
     build_report,
     check_receipt_file,
     send_http,
+    send_via_folder,
     store_receipt,
     validate_receipt,
     write_request,
@@ -116,6 +117,41 @@ def test_send_http_invalid_json_is_clear():
         send_http(
             build_report(summary(), run_id="r1"), "https://example.test/flow", session=session
         )
+
+
+def test_send_via_folder_reads_synced_receipt(tmp_path):
+    report = build_report(summary(), run_id="r1")
+    outbox = tmp_path / "outbox"
+    receipts = tmp_path / "receipts"
+    receipts.mkdir()
+    (receipts / "receipt_r1.json").write_text(
+        json.dumps({"run_id": "r1", "status": "recorded", "alert": True}),
+        encoding="utf-8",
+    )
+    receipt = send_via_folder(report, outbox, receipts, timeout=1, poll_interval=0.01)
+    assert receipt["status"] == "recorded"
+    assert (outbox / "report_r1.json").exists()
+
+
+def test_send_via_folder_times_out(tmp_path):
+    report = build_report(summary(), run_id="r1")
+    with pytest.raises(FlowError, match="Timed out"):
+        send_via_folder(
+            report,
+            tmp_path / "outbox",
+            tmp_path / "receipts",
+            timeout=0.02,
+            poll_interval=0.005,
+        )
+
+
+def test_send_via_folder_rejects_bad_receipt(tmp_path):
+    report = build_report(summary(), run_id="r1")
+    receipts = tmp_path / "receipts"
+    receipts.mkdir()
+    (receipts / "receipt_r1.json").write_text('{"run_id": "r1"}', encoding="utf-8")
+    with pytest.raises(FlowError, match="missing keys"):
+        send_via_folder(report, tmp_path / "outbox", receipts, timeout=1, poll_interval=0.01)
 
 
 def test_check_receipt_file_and_store(tmp_path):

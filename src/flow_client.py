@@ -9,6 +9,7 @@ same contract can be sent to an HTTP-triggered flow when ``FLOW_URL`` exists.
 from __future__ import annotations
 
 import json
+import time
 import uuid
 from datetime import datetime
 from pathlib import Path
@@ -47,6 +48,42 @@ def write_request(report: dict, output_dir: Path) -> tuple[Path, Path]:
     run_path.write_text(payload, encoding="utf-8")
     request_path.write_text(payload, encoding="utf-8")
     return run_path, request_path
+
+
+def send_via_folder(
+    report: dict,
+    outbox_dir: Path,
+    receipts_dir: Path,
+    *,
+    timeout: float = 120.0,
+    poll_interval: float = 2.0,
+    sleep_fn=time.sleep,
+) -> dict:
+    """Write the report into a locally synced OneDrive folder and poll for the receipt.
+
+    This is fully automated when the OneDrive client is synchronising the two
+    folders.  If no sync client is available (for example on Linux), use the
+    manual bridge documented in the README instead.
+    """
+    outbox = Path(outbox_dir)
+    receipts = Path(receipts_dir)
+    outbox.mkdir(parents=True, exist_ok=True)
+    receipts.mkdir(parents=True, exist_ok=True)
+
+    report_path = outbox / f"report_{report['run_id']}.json"
+    report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    receipt_path = receipts / f"receipt_{report['run_id']}.json"
+
+    deadline = time.monotonic() + timeout
+    while True:
+        if receipt_path.exists():
+            return validate_receipt(read_receipt(receipt_path), report["run_id"])
+        if time.monotonic() >= deadline:
+            raise FlowError(
+                f"Timed out after {timeout:.0f}s waiting for {receipt_path}. "
+                "Check that OneDrive sync is running and the flow is enabled."
+            )
+        sleep_fn(poll_interval)
 
 
 def validate_receipt(receipt: dict, expected_run_id: str | None = None) -> dict:
