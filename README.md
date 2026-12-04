@@ -1,5 +1,9 @@
 # P06 — GrantCheck: mobility expense claims (team)
 
+[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
+
+> Replace `OWNER/REPO` after pushing the repository to GitHub.
+
 Members: Bill Tucker, **[teammate name]** · Version: **team**
 
 ## Current status
