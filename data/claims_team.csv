@@ -1,0 +1,67 @@
+ClaimID,ParticipantID,CategoryCode,ExpenseDate,SubmittedDate,Amount,Currency,ClaimNote
+CL-7001,MP07,TRAVEL,2026-06-30,2026-07-16,523.56,CHF,"Flight to Geneva for the partner-university visit. Receipt forwarded by email as a PDF copy. Split with another participant, I paid the full amount."
+CL-7002,MP01,TRAVEL,2026-08-15,2026-09-02,352.14,EUR,Flight to Bratislava for the partner-university visit. Receipt forwarded by email as a PDF copy. Paid for three people.
+CL-7003,MP10,LOCAL,2026-08-17,2026-10-15,620,CZK,Taxi to the partner institute in Prague. Original invoice attached.
+CL-7004,MP02,TRAVEL,2026-09-20,2026-10-15,4147,CZK,Bus ticket to Prague and back. Original invoice attached.
+CL-7005,MP08,ACCOM,2026-07-07,2026-07-28,5351,CZK,"Hotel in Prague, 5 nights. Original invoice attached. Includes a minibar charge."
+CL-7006,MP03,MEALS,2026-08-27,2026-09-02,25.37,EUR,Meals during the field visit in Bratislava. Paper receipt handed in at the office.
+CL-7007,MP09,ACCOM,2026-07-31,2026-08-30,166.92,EUR,"Student hostel in Graz for 4 nights. Only a photo of the receipt, the original was lost."
+,MP01,LOCAL,2026-06-17,2026-07-10,20.29,CHF,"Hotel in Kraków, 5 nights. Invoice issued to the university, original attached."
+CL-7008,MP10,TRAVEL,2026-08-02,2026-08-25,65468,HUF,"Return train ticket to Budapest. Invoice issued to the university, original attached."
+CL-7009,MP01,LOCAL,2026-06-17,2026-07-10,20.29,CHF,Taxi from the airport to the hotel in Geneva. Receipt forwarded by email as a PDF copy.
+CL-7010,MP10,ACCOM,2026-07-30,2026-08-23,529.02,CHF,"Student hostel in Zürich for 2 nights. Invoice issued to the university, original attached."
+CL-7011,MP06,ACCOM,2026-07-28,2026-08-12,215.53,EUR,Student hostel in Graz for 5 nights. Scanned copy attached; original stayed with the hotel.
+CL-7012,MP08,ACCOM,2026-06-28,2026-07-12,217.41,EUR,Student hostel in Bratislava for 3 nights. I could not get an invoice for this.
+CL-7013,MP10,MEALS,2026-09-14,2026-09-24,980,CZK,Meals during the field visit in Prague. Paper receipt handed in at the office. Shared with a colleague from the same project.
+CL-7014,MP09,MEALS,2026-08-04,2026-08-28,25000,HUF,"Meals during the field visit in Szeged. Only a photo of the receipt, the original was lost."
+CL-7015,MP08,MEALS,2026-08-13,2026-08-26,19758,HUF,Lunch at the conference venue in Budapest. Paper receipt handed in at the office. Shared with a colleague from the same project.
+CL-7016,MP07,ACCOM,2026-08-13,2026-10-10,5101,CZK,"Guesthouse near the campus in Prague, 2 nights. Invoice issued to the university, original attached."
+CL-7017,MP03,MEALS,2026-08-11,2026-08-28,35.22,CHF,"Lunch at the conference venue in Zürich. Receipt missing, sorry. Paid for three people."
+CL-7018,MP08,ACCOM,2026-07-15,2026-08-05,111.71,CHF,"Student hostel in Zürich for 2 nights. Invoice issued to the university, original attached. Paid for three people."
+CL-7006,MP03,MEALS,2026-08-11,2026-08-28,35.22,CHF,"Guesthouse near the campus in Ljubljana, 4 nights. Receipt forwarded by email as a PDF copy."
+CL-7019,MP03,LOCAL,2026-09-17,2026-10-03,115.62,PLN,Taxi from the airport to the hotel in Kraków. Paper receipt handed in at the office.
+CL-7020,MP04,TRAVEL,2026-09-22,2026-09-28,404.47,EUR,Return train ticket to Graz. Paper receipt handed in at the office.
+CL-7021,MP03,MEALS,2026-07-26,2026-08-13,45.75,EUR,Lunch at the conference venue in Vienna. Paper receipt handed in at the office.
+CL-7022,MP05,LOCAL,2026-06-15,2026-07-30,12.71,EUR,"Weekly metro pass in Vienna. Receipt missing, sorry."
+CL-7023,MP05,ACCOM,2026-09-16,2026-09-26,165.62,GBP,"Hotel in London, 3 nights. Receipt missing, sorry."
+CL-7024,MP05,MEALS,2026-08-15,2026-09-07,331.65,PLN,"Dinner after the workshop day in Kraków. Receipt missing, sorry."
+CL-7063,UNKNOWN-01,ACCOM,2026-07-15,2026-08-05,111.71,CHF,"Flight to Brno for the partner-university visit. Invoice issued to the university, original attached. The amount includes a private extra night at the weekend."
+CL-7025,MP04,FEE,2026-09-07,2026-09-11,150517,HUF,Registration fee for the summer school in Szeged. Paper receipt handed in at the office.
+CL-7026,MP03,FEE,2026-08-08,2026-08-12,4151,CZK,Workshop participation fee in Brno. Receipt forwarded by email as a PDF copy. Includes a minibar charge.
+CL-7027,MP06,LOCAL,2026-08-10,2026-08-20,8.6,GBP,"Taxi from the airport to the hotel in London. Only a photo of the receipt, the original was lost."
+CL-7028,MP07,LOCAL,2026-06-21,2026-07-08,661,CZK,Taxi to the partner institute in Brno. Original invoice attached.
+CL-7029,MP10,LOCAL,2026-08-24,2026-10-21,19.8,CHF,Weekly metro pass in Zürich. Paper receipt handed in at the office.
+CL-7030,MP06,ACCOM,2026-08-09,2026-08-28,159.89,GBP,"Hotel in London, 5 nights. Paper receipt handed in at the office."
+CL-7031,MP05,TRAVEL,2026-07-22,2026-08-12,8245,CZK,"Flight to Brno for the partner-university visit. Invoice issued to the university, original attached. The amount includes a private extra night at the weekend."
+CL-7032,MP04,ACCOM,2026-06-17,2026-06-25,127213,HUF,Student hostel in Budapest for 2 nights. Scanned copy attached; original stayed with the hotel.
+CL-7033,MP01,LOCAL,2026-06-25,2026-06-30,29.09,PLN,Weekly metro pass in Kraków. Paper receipt handed in at the office.
+CL-7034,MP02,FEE,2026-09-02,2026-09-08,266.53,GBP,"Registration fee for the summer school in Edinburgh. Invoice issued to the university, original attached. Split with another participant, I paid the full amount."
+CL-7035,MP01,MEALS,2026-06-21,2026-07-10,101.82,EUR,Lunch at the conference venue in Graz. Original invoice attached. Paid for three people.
+CL-7064,MP02,TRAVEL,2026-02-30,2026-10-15,4147,CZK,"Guesthouse near the campus in Ljubljana, 4 nights. Receipt forwarded by email as a PDF copy."
+CL-7036,MP10,TRAVEL,2026-08-06,2026-08-22,161.54,GBP,Bus ticket to Edinburgh and back. Paper receipt handed in at the office. Shared with a colleague from the same project.
+CL-7037,MP02,ACCOM,2026-07-31,2026-08-31,490.79,EUR,"Guesthouse near the campus in Ljubljana, 4 nights. Receipt forwarded by email as a PDF copy."
+CL-7038,MP06,LOCAL,2026-08-31,2026-09-03,2518,HUF,"Weekly metro pass in Szeged. Receipt missing, sorry. Paid for three people."
+CL-7039,MP04,ACCOM,2026-09-22,2026-10-11,319.83,EUR,Student hostel in Bratislava for 3 nights. Paper receipt handed in at the office.
+CL-7040,MP08,LOCAL,2026-07-13,2026-08-01,8.71,EUR,Weekly metro pass in Bratislava. Scanned copy attached; original stayed with the hotel. Shared with a colleague from the same project.
+CL-7041,MP08,MEALS,2026-08-19,2026-08-29,20.35,CHF,"Dinner after the workshop day in Zürich. Invoice issued to the university, original attached."
+CL-7042,MP02,ACCOM,2026-09-10,2026-09-18,5914,CZK,Student hostel in Brno for 4 nights. Original invoice attached.
+CL-7043,MP05,ACCOM,2026-08-25,2026-09-17,917.18,PLN,"Hotel in Kraków, 5 nights. Invoice issued to the university, original attached."
+CL-7065,MP08,ACCOM,2026-07-15,2026-08-05,"111,71",CHF,Student hostel in Bratislava for 3 nights. Paper receipt handed in at the office.
+CL-7044,MP05,ACCOM,2026-07-06,2026-07-21,112.04,CHF,Student hostel in Zürich for 5 nights. Paper receipt handed in at the office.
+CL-7045,MP04,FEE,2026-08-02,2026-08-20,1649.35,PLN,Workshop participation fee in Wrocław. Original invoice attached.
+CL-7046,MP03,FEE,2026-07-07,2026-08-01,253.75,CHF,Conference fee in Zürich (early bird). Original invoice attached. Paid for three people.
+CL-7047,MP10,TRAVEL,2026-09-17,2026-10-08,215.54,EUR,"Bus ticket to Bratislava and back. Invoice issued to the university, original attached."
+CL-7048,MP08,TRAVEL,2026-07-08,2026-08-17,139.63,GBP,"Return train ticket to London. No receipt, the machine did not print one."
+CL-7049,MP01,LOCAL,2026-08-07,2026-08-12,94.98,PLN,Taxi from the airport to the hotel in Kraków. Original invoice attached.
+CL-7050,MP09,ACCOM,2026-09-03,2026-09-05,215.65,EUR,Student hostel in Ljubljana for 4 nights. Original invoice attached.
+CL-7066,MP09,MEALS,2026-08-04,2026-08-28,25000,EURs,Taxi to the partner institute in Prague. Original invoice attached.
+CL-7051,MP10,LOCAL,2026-06-16,2026-06-29,12.51,EUR,Taxi to the partner institute in Graz. Receipt forwarded by email as a PDF copy.
+CL-7052,MP05,ACCOM,2026-09-06,2026-09-25,13603,CZK,"Guesthouse near the campus in Brno, 4 nights. Invoice issued to the university, original attached."
+CL-7053,MP04,ACCOM,2026-07-19,2026-08-10,342.36,EUR,"Guesthouse near the campus in Graz, 3 nights. Invoice issued to the university, original attached."
+CL-7054,MP06,TRAVEL,2026-07-23,2026-08-07,158.01,EUR,Return train ticket to Bratislava. Paper receipt handed in at the office.
+CL-7055,MP07,MEALS,2026-09-05,2026-09-19,441,CZK,Lunch at the conference venue in Brno. Receipt forwarded by email as a PDF copy.
+CL-7056,MP09,FEE,2026-07-27,2026-08-30,74008,HUF,Workshop participation fee in Szeged. Original invoice attached. Shared with a colleague from the same project.
+CL-7057,MP09,MEALS,2026-08-20,2026-09-09,28.2,CHF,Meals during the field visit in Zürich. Receipt forwarded by email as a PDF copy. Paid for three people.
+CL-7058,MP08,ACCOM,2026-07-11,2026-07-22,980.49,PLN,"Guesthouse near the campus in Kraków, 4 nights. No receipt, the machine did not print one. Split with another participant, I paid the full amount."
+CL-7059,MP09,FEE,2026-08-23,2026-09-02,165.21,EUR,"Conference fee in Bratislava (early bird). Only a photo of the receipt, the original was lost. The bill also includes two glasses of wine."
+CL-7060,MP03,TRAVEL,2026-09-21,2026-10-06,369.88,EUR,"Flight to Graz for the partner-university visit. Only a photo of the receipt, the original was lost."

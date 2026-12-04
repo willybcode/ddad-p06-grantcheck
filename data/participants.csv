@@ -1,0 +1,11 @@
+ParticipantID,ParticipantAlias,Department,Role,MobilityBudgetHUF
+MP01,Kata Szabó,Informatics,Staff,900000
+MP02,Levente Horváth,Informatics,Student,600000
+MP03,Réka Tóth,Economics,Staff,850000
+MP04,Máté Kiss,Economics,Student,550000
+MP05,Zsófia Varga,Medicine,Staff,950000
+MP06,Gergő Molnár,Medicine,Student,600000
+MP07,Nóra Balogh,Engineering,Staff,900000
+MP08,Ádám Farkas,Engineering,Student,550000
+MP09,Lilla Papp,Arts,Student,500000
+MP10,Bálint Takács,Arts,Staff,800000

@@ -1,0 +1,6 @@
+CategoryCode,CategoryName,CapHUF
+TRAVEL,"Long-distance travel (flight, train, bus)",180000
+ACCOM,Accommodation,140000
+MEALS,Meals,25000
+LOCAL,"Local transport (taxi, metro, bus)",15000
+FEE,Conference or course fee,160000

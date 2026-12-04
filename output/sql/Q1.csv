@@ -1,0 +1,8 @@
+ClaimID,ParticipantAlias,CategoryName,ExpenseDate,SubmittedDate,DaysToSubmit
+CL-7003,Bálint Takács,"Local transport (taxi, metro, bus)",2026-08-17,2026-10-15,59
+CL-7016,Nóra Balogh,Accommodation,2026-08-13,2026-10-10,58
+CL-7029,Bálint Takács,"Local transport (taxi, metro, bus)",2026-08-24,2026-10-21,58
+CL-7022,Zsófia Varga,"Local transport (taxi, metro, bus)",2026-06-15,2026-07-30,45
+CL-7048,Ádám Farkas,"Long-distance travel (flight, train, bus)",2026-07-08,2026-08-17,40
+CL-7056,Lilla Papp,Conference or course fee,2026-07-27,2026-08-30,34
+CL-7037,Levente Horváth,Accommodation,2026-07-31,2026-08-31,31

@@ -1,0 +1,11 @@
+DevID,Text,gold_receipt_status,gold_personal_items_included,gold_shared_with_others
+DEV-01,Registration fee for the summer school in Wrocław. Receipt forwarded by email as a PDF copy. The amount includes a private extra night at the weekend.,copy,true,false
+DEV-02,Student hostel in Vienna for 5 nights. Original invoice attached.,original,false,false
+DEV-03,"Hotel in Budapest, 3 nights. Invoice issued to the university, original attached.",original,false,false
+DEV-04,"Taxi to the partner institute in Budapest. Receipt missing, sorry.",missing,false,false
+DEV-05,Student hostel in Zürich for 3 nights. Paper receipt handed in at the office.,original,false,false
+DEV-06,"Guesthouse near the campus in Prague, 5 nights. Receipt missing, sorry.",missing,false,false
+DEV-07,"Workshop participation fee in Bratislava. Invoice issued to the university, original attached.",original,false,false
+DEV-08,"Dinner after the workshop day in Vienna. Only a photo of the receipt, the original was lost.",copy,false,false
+DEV-09,Meals during the field visit in Prague. Scanned copy attached; original stayed with the hotel. Includes a minibar charge.,copy,true,false
+DEV-10,"Workshop participation fee in Ljubljana. Only a photo of the receipt, the original was lost.",copy,false,false
