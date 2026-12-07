@@ -16,7 +16,8 @@ Members: Bill Tucker, **[teammate name]** · Version: **team**
 | Canvas app `P06 Review App` | **Done and published** — browse, review, dashboard |
 | F1 Python report/receipt client | **Done** — manual OneDrive bridge, folder-sync mode + HTTP variant |
 | F1 Power Automate flow | **Built and verified for a new run** — report → Excel row → `recorded` receipt → Python validated it. Known issues: the Excel row values were entered as literal `@{...}` text instead of tokens, so the duplicate check does not match; the row fields must be re-entered with real dynamic-content tokens. |
-| F2/F3 Power Automate flows | **Build guide ready** — `docs/FLOW_BUILD_GUIDE.md` |
+| F2 Power Automate flow | **Partially built** in the tenant: Power Apps (V2) trigger with `itemId`, SharePoint `Get item` (`P06 Review Queue`), guard `Condition` (Status not Resolved; ApprovalStatus not Pending/Approved). Remaining: Medium/High branch actions, `Respond`, approval, write-back. |
+| F3 Power Automate flow | **Build guide ready** — `docs/FLOW_BUILD_GUIDE.md` |
 | Human review of all 31 cases | **Next** — then import, precision, tuning |
 | X4 data-quality report | **Done** |
 | X6 CI | Workflow ready; GitHub repo/badge/evidence pending |
