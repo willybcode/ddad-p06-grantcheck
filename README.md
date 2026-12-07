@@ -15,7 +15,7 @@ Members: Bill Tucker, **[teammate name]** · Version: **team**
 | SharePoint list `P06 Review Queue` | **Done** — 31 cases, all review columns |
 | Canvas app `P06 Review App` | **Done and published** — browse, review, dashboard |
 | F1 Python report/receipt client | **Done** — manual OneDrive bridge, folder-sync mode + HTTP variant |
-| F1 Power Automate flow | **Built and verified for a new run** — report → Excel row → `recorded` receipt → Python validated it. The duplicate branch still needs a final check. |
+| F1 Power Automate flow | **Built and verified for a new run** — report → Excel row → `recorded` receipt → Python validated it. Known issues: the Excel row values were entered as literal `@{...}` text instead of tokens, so the duplicate check does not match; the row fields must be re-entered with real dynamic-content tokens. |
 | F2/F3 Power Automate flows | **Build guide ready** — `docs/FLOW_BUILD_GUIDE.md` |
 | Human review of all 31 cases | **Next** — then import, precision, tuning |
 | X4 data-quality report | **Done** |
@@ -235,3 +235,9 @@ the human review is completed.
 - The local Linux environment has no official OneDrive sync client; the
   folder-sync mode is ready for a Windows/macOS/synced setup, and the manual
   bridge is the current demo fallback. The instructor approved this limitation.
+- OneDrive stores browser-uploaded `.json` files as `application/octet-stream`,
+  which `Parse JSON` rejects. Upload the run report as `.txt` (the content stays
+  JSON) or set the file's content type to `application/json`.
+- The F1 Excel row values must be inserted as dynamic-content tokens, not typed
+  `@{...}` text; otherwise they are stored literally and the Excel duplicate
+  filter never matches.
