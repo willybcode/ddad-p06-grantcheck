@@ -19,6 +19,12 @@ explain the whole system during the individual defence.
 
 - Validation: the rejected rows were compared row-by-row with the brief and
   the reference counts (66/60/6).
+- Validation (independent implementation): the teammate built a separate
+  Stage 1 implementation in `project/p06` (`src/validation.py`, 30 tests).
+  It produces the same rejected rows and the same accepted ClaimID set as the
+  main pipeline. Its extra edge-case tests (future date not rejected, lowercase
+  currency, first-failure precedence, amount limits) were ported into
+  `tests/test_validate.py`.
 - SQL: Q1–Q5 were checked against the stated join/filter/sort rules and the
   boundary conditions (R1 cap equality, R3 30-day equality).
 - Gemini: the dev-set evaluation was rerun after every prompt change; the final

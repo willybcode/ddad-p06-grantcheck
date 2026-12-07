@@ -183,6 +183,10 @@ def test_invalid_submitted_date(tmp_path):
         ("CL-1,MP01,TRAVEL,2026-06-30,2026-07-16,10000000.01,EUR,note"),
         ("CL-1,MP01,TRAVEL,2026-06-30,2026-07-16,-1,EUR,note"),
         ("CL-1,MP01,TRAVEL,2026-06-30,2026-07-16,1e3,EUR,note"),
+        ("CL-1,MP01,TRAVEL,2026-06-30,2026-07-16,0,EUR,note"),
+        ("CL-1,MP01,TRAVEL,2026-06-30,2026-07-16,0.001,EUR,note"),
+        ("CL-1,MP01,TRAVEL,2026-06-30,2026-07-16,abc,EUR,note"),
+        ("CL-1,MP01,TRAVEL,2026-06-30,2026-07-16,,EUR,note"),
     ],
 )
 def test_invalid_amounts(tmp_path, row):
@@ -190,12 +194,30 @@ def test_invalid_amounts(tmp_path, row):
     assert report.rejected[0].reason_code == INVALID_VALUE
 
 
-def test_invalid_currency_case_sensitive(tmp_path):
+@pytest.mark.parametrize("currency", ["EURs", "eur", "USD", ""])
+def test_invalid_currency_case_sensitive(tmp_path, currency):
     report = run_claims(
         tmp_path,
-        HEADER + "\nCL-1,MP01,TRAVEL,2026-06-30,2026-07-16,10,EURs,note\n",
+        HEADER + f"\nCL-1,MP01,TRAVEL,2026-06-30,2026-07-16,10,{currency},note\n",
     )
     assert report.rejected[0].reason_code == INVALID_VALUE
+
+
+def test_future_date_is_not_rejected(tmp_path):
+    report = run_claims(
+        tmp_path,
+        HEADER + "\nCL-1,MP01,TRAVEL,2030-01-01,2030-01-02,10,EUR,note\n",
+    )
+    assert report.rejected == []
+    assert report.accepted[0].expense_date.isoformat() == "2030-01-01"
+
+
+def test_first_failed_check_decides_reason(tmp_path):
+    report = run_claims(
+        tmp_path,
+        HEADER + "\nCL-1,MP99,TRAVEL,bad,2026-07-16,-1,EUR,note\n",
+    )
+    assert report.rejected[0].reason_code == UNKNOWN_REFERENCE
 
 
 def test_amount_boundaries_are_valid(tmp_path):
