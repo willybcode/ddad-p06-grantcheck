@@ -14,8 +14,9 @@ Members: Bill Tucker, **[teammate name]** · Version: **team**
 | Review import, precision, R3 tuning | **Done** — verified with a synthetic review set (R3 0.43 → 1.00) |
 | SharePoint list `P06 Review Queue` | **Done** — 31 cases, all review columns |
 | Canvas app `P06 Review App` | **Done and published** — browse, review, dashboard |
-| F1 Python report/receipt client | **Done** — manual OneDrive bridge + HTTP variant |
-| F1/F2/F3 Power Automate flows | **Build guide ready** — `docs/FLOW_BUILD_GUIDE.md` |
+| F1 Python report/receipt client | **Done** — manual OneDrive bridge, folder-sync mode + HTTP variant |
+| F1 Power Automate flow | **Built and verified for a new run** — report → Excel row → `recorded` receipt → Python validated it. The duplicate branch still needs a final check. |
+| F2/F3 Power Automate flows | **Build guide ready** — `docs/FLOW_BUILD_GUIDE.md` |
 | Human review of all 31 cases | **Next** — then import, precision, tuning |
 | X4 data-quality report | **Done** |
 | X6 CI | Workflow ready; GitHub repo/badge/evidence pending |
