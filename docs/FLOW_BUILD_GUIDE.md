@@ -59,18 +59,14 @@ Create an **automated cloud flow** named **`P06 F1 Run Report`**.
 4. **Condition** — `length(body('List_rows_present_in_a_table')?['value'])` **is greater than** `0`
 
    **If yes (duplicate):**
-   - **OneDrive → Create file**
-     - Folder: `/P06/receipts`
+   - **SharePoint → Create file** (or OneDrive → Create file)
+     - Site Address: `https://unidebhu-my.sharepoint.com/personal/bcodjia_mailbox_unideb_hu`
+     - Folder Path: `/Documents/P06/receipts`
      - File name: `receipt_@{body('Parse_JSON')?['run_id']}.json`
-     - Content:
+     - Content: `duplicate`
 
-```json
-{
-  "run_id": "@{body('Parse_JSON')?['run_id']}",
-  "status": "duplicate",
-  "alert": false
-}
-```
+   The run_id is carried by the file name. Python accepts either this short
+   text receipt or a JSON receipt (`{"run_id": ..., "status": ...}`).
 
    **If no (new run):**
    - **Excel Online (Business) → Add a row into a table**
@@ -85,20 +81,13 @@ Create an **automated cloud flow** named **`P06 F1 Run Report`**.
      - `CaseCount`: `@{body('Parse_JSON')?['case_count']}`
      - `HighCaseCount`: `@{body('Parse_JSON')?['high_case_count']}`
      - `Alert`: `@{if(greater(body('Parse_JSON')?['high_case_count'], 0), 'Yes', 'No')}`
-   - **OneDrive → Create file** (receipt)
-     - Folder: `/P06/receipts`
+   - **SharePoint → Create file** (receipt)
+     - Site Address: `https://unidebhu-my.sharepoint.com/personal/bcodjia_mailbox_unideb_hu`
+     - Folder Path: `/Documents/P06/receipts`
      - File name: `receipt_@{body('Parse_JSON')?['run_id']}.json`
-     - Content:
+     - Content: `recorded`
 
-```json
-{
-  "run_id": "@{body('Parse_JSON')?['run_id']}",
-  "status": "recorded",
-  "alert": @{greater(body('Parse_JSON')?['high_case_count'], 0)}
-}
-```
-
-   - **Condition** — `@{greater(body('Parse_JSON')?['high_case_count'], 0)}` is equal to `true`
+   - **Condition** — `if(greater(body('Parse_JSON')?['high_case_count'], 0), 'yes', 'no')` is equal to `yes`
      - **Office 365 Outlook → Send an email (V2)** to your own university
        address: subject `P06 run report alert`, body with the run id and counts.
 
@@ -110,9 +99,9 @@ Wrap the main actions in a **Scope** named `Try`:
 - On `Catch`, configure **Configure run after** → `has failed`, `is skipped`,
   `has timed out`.
 - In `Catch`:
-  - **OneDrive → Create file** `receipt_@{body('Parse_JSON')?['run_id']}.json`
-    with `{"run_id":"...","status":"error","alert":false,"message":"..."}` if
-    the run id is available; otherwise use a timestamped name.
+  - **Create file** `receipt_@{body('Parse_JSON')?['run_id']}.json` with the
+    content `error` if the run id is available; otherwise use a timestamped
+    name.
   - **Send an email** to yourself.
   - **Terminate** with status `Failed`.
 

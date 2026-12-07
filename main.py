@@ -139,7 +139,9 @@ def main(argv: list[str] | None = None) -> int:
         except FlowError as exc:
             print(f"ERROR: {exc}", file=sys.stderr)
             return 1
-        print(f"Receipt accepted: status={receipt['status']}, alert={receipt['alert']}")
+        alert = receipt.get("alert")
+        suffix = "" if alert is None else f", alert={alert}"
+        print(f"Receipt accepted: status={receipt['status']}{suffix}")
         print(f"Wrote {stored}")
         return 0
 

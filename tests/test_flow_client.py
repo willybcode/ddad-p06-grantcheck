@@ -9,6 +9,7 @@ from src.flow_client import (
     FlowError,
     build_report,
     check_receipt_file,
+    parse_receipt,
     send_http,
     send_via_folder,
     store_receipt,
@@ -92,6 +93,29 @@ def test_validate_receipt_good_and_bad():
         validate_receipt({"run_id": "r1", "status": "recorded", "alert": "true"})
     with pytest.raises(FlowError, match="does not match"):
         validate_receipt(good, "r2")
+
+
+def test_parse_receipt_text_with_run_id_from_filename():
+    assert parse_receipt("duplicate", filename="receipt_r1.json") == {
+        "run_id": "r1",
+        "status": "duplicate",
+    }
+    assert parse_receipt("recorded r2") == {"run_id": "r2", "status": "recorded"}
+
+
+def test_parse_receipt_text_without_run_id_is_rejected():
+    with pytest.raises(FlowError, match="no run_id"):
+        parse_receipt("recorded")
+
+
+def test_parse_receipt_json_and_unknown_status():
+    assert parse_receipt('{"run_id": "r1", "status": "recorded", "alert": true}') == {
+        "run_id": "r1",
+        "status": "recorded",
+        "alert": True,
+    }
+    with pytest.raises(FlowError, match="unknown status"):
+        parse_receipt("nonsense r1")
 
 
 def test_send_http_once_and_validate():

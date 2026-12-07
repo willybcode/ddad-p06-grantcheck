@@ -9,6 +9,7 @@ same contract can be sent to an HTTP-triggered flow when ``FLOW_URL`` exists.
 from __future__ import annotations
 
 import json
+import re
 import time
 import uuid
 from datetime import datetime
@@ -86,10 +87,53 @@ def send_via_folder(
         sleep_fn(poll_interval)
 
 
+def run_id_from_filename(filename: str) -> str | None:
+    match = re.match(r"^receipt_(.+)$", Path(filename).stem)
+    return match.group(1) if match else None
+
+
+def parse_receipt(
+    text: str,
+    *,
+    filename: str | None = None,
+    fallback_run_id: str | None = None,
+) -> dict:
+    """Accept a JSON receipt or the simple text form ``<status> [<run_id>]``.
+
+    The Power Automate file-drop flow writes either a JSON receipt or a short
+    text receipt.  In the text form the run_id may be omitted; it is then taken
+    from the file name ``receipt_<run_id>.json`` or from ``fallback_run_id``
+    (the run id of the report that was sent).
+    """
+    text = (text or "").strip()
+    if not text:
+        raise FlowError("Flow receipt is empty.")
+    if text.startswith("{"):
+        try:
+            receipt = json.loads(text)
+        except ValueError as exc:
+            raise FlowError("Flow receipt is not valid JSON.") from exc
+        if not isinstance(receipt, dict):
+            raise FlowError("Flow receipt is not a JSON object.")
+        return validate_receipt(receipt)
+
+    parts = text.split()
+    if len(parts) == 1:
+        status = parts[0]
+        run_id = (run_id_from_filename(filename) if filename else None) or fallback_run_id
+    elif len(parts) == 2:
+        status, run_id = parts
+    else:
+        raise FlowError(f"Unrecognised flow receipt: {text[:80]!r}")
+    if not run_id:
+        raise FlowError("Text receipt has no run_id and the file name does not contain one.")
+    return validate_receipt({"run_id": run_id, "status": status})
+
+
 def validate_receipt(receipt: dict, expected_run_id: str | None = None) -> dict:
     if not isinstance(receipt, dict):
         raise FlowError("Flow receipt is not a JSON object.")
-    missing = [key for key in ("run_id", "status", "alert") if key not in receipt]
+    missing = [key for key in ("run_id", "status") if key not in receipt]
     if missing:
         raise FlowError(f"Flow receipt is missing keys: {missing}")
     if expected_run_id is not None and receipt["run_id"] != expected_run_id:
@@ -98,7 +142,7 @@ def validate_receipt(receipt: dict, expected_run_id: str | None = None) -> dict:
         )
     if receipt["status"] not in KNOWN_STATUSES:
         raise FlowError(f"Flow receipt has unknown status {receipt['status']!r}.")
-    if not isinstance(receipt["alert"], bool):
+    if "alert" in receipt and not isinstance(receipt["alert"], bool):
         raise FlowError("Flow receipt field 'alert' must be a JSON Boolean.")
     return receipt
 
@@ -124,18 +168,21 @@ def send_http(
     return validate_receipt(receipt, report["run_id"])
 
 
-def read_receipt(path: Path) -> dict:
+def read_receipt(path: Path, fallback_run_id: str | None = None) -> dict:
+    path = Path(path)
     try:
-        receipt = json.loads(Path(path).read_text(encoding="utf-8"))
-    except (OSError, ValueError) as exc:
+        text = path.read_text(encoding="utf-8")
+    except OSError as exc:
         raise FlowError(f"Unreadable flow receipt: {path}") from exc
-    return validate_receipt(receipt)
+    return parse_receipt(text, filename=path.name, fallback_run_id=fallback_run_id)
 
 
 def check_receipt_file(path: Path, request_path: Path | None = None) -> dict:
-    receipt = read_receipt(path)
+    request = None
     if request_path is not None and Path(request_path).exists():
         request = json.loads(Path(request_path).read_text(encoding="utf-8"))
+    receipt = read_receipt(path, fallback_run_id=(request or {}).get("run_id"))
+    if request is not None:
         validate_receipt(receipt, request.get("run_id"))
     return receipt
 
