@@ -1,6 +1,6 @@
 # Contributions
 
-Team: **Bill Tucker**, **Maleki Mohammadali**
+Team: **Bill Codjia**, **Maleki Mohammadali**
 
 ## Division of work
 

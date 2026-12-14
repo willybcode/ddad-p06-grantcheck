@@ -1,6 +1,6 @@
 # AI usage log
 
-Project: `P06` · Version: team · Members: Bill Tucker, **Maleki Mohammadali**
+Project: `P06` · Version: team · Members: Bill Codjia, **Maleki Mohammadali**
 
 ## Tools used
 

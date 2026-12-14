@@ -4,7 +4,7 @@
 
 > Repository: <https://github.com/willybcode/ddad-p06-grantcheck> · CI: `.github/workflows/ci.yml`
 
-Members: Bill Tucker, **Maleki Mohammadali** · Version: **team**
+Members: Bill Codjia, **Maleki Mohammadali** · Version: **team**
 
 ## Current status
 
