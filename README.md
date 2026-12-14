@@ -21,7 +21,7 @@ Members: Bill Codjia, **Maleki Mohammadali** · Version: **team**
 | R3 tuning | **Done** — business tolerance 45 days: precision 0.43 → 1.00, cases 31 → 30 |
 | Submission exports | **Done** — `exports/` holds the `.msapp` and three flow packages |
 | X4 data-quality report | **Done** — `output/data_quality.html` |
-| X6 CI | Workflow ready; GitHub repository and badge evidence pending |
+| X6 CI | **Done** — GitHub Actions green; failing run and fix linked in section 9 |
 
 Detailed build instructions:
 
@@ -248,9 +248,13 @@ table, R3 chart and before/after discussion now use real reviewer decisions.
   columns, rejected rows by reason and three observations. Implemented in
   `src/data_quality.py`.
 - **X6 — continuous integration:** `.github/workflows/ci.yml` runs `ruff` and
-  the full `pytest` suite on every push. The workflow is ready in the repo; the
-  public repository, a deliberately failing run and its fix will be linked here
-  once the code is pushed.
+  the full `pytest` suite on every push. The first runs failed in CI on
+  `ModuleNotFoundError: No module named 'src'` because the `pytest` entry point
+  does not add the repository root to `sys.path`; the fix was a `pytest.ini`
+  with `pythonpath = .` plus `python -m pytest` in the workflow (commit
+  `27bfd52`).
+  - failing run: <https://github.com/willybcode/ddad-p06-grantcheck/actions/runs/49297542663>
+  - green run after the fix: <https://github.com/willybcode/ddad-p06-grantcheck/actions/runs/49298785837>
 
 ## 10. Known limitations
 
