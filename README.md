@@ -196,8 +196,12 @@ erDiagram
   on `P06 Review Queue` with trigger condition `Status = Resolved`; sends the
   notification email (live run succeeded).
 
-Flow exports still need to be produced as packages, and the app exported as
-`<student_id>_review_app.msapp`.
+Flow packages and the app export are in `exports/`:
+
+- `bcodjia_review_app.msapp` — the canvas app (18-entry package, validated)
+- `P06_F1_RunReport.zip`, `P06_F2_RequestApproval.zip`,
+  `P06_F3_ResolvedCaseNotification.zip` — Power Automate packages, each with a
+  `definition.json` and connection references that are re-bound on import.
 
 ## 8. Feedback loop
 
