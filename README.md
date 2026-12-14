@@ -2,7 +2,8 @@
 
 [![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
 
-> Replace `OWNER/REPO` after pushing the repository to GitHub.
+> The badge target is filled in after the repository is pushed; the workflow
+> itself is in `.github/workflows/ci.yml`.
 
 Members: Bill Tucker, **[teammate name]** · Version: **team**
 
@@ -10,22 +11,24 @@ Members: Bill Tucker, **[teammate name]** · Version: **team**
 
 | Component | Status |
 |---|---|
-| Local pipeline (validation, API, Gemini, rules, SQLite, Q1–Q5) | **Done** — 66/60/6, 0 Gemini failures, 100% dev accuracy |
-| Review import, precision, R3 tuning | **Done** — verified with a synthetic review set (R3 0.43 → 1.00) |
-| SharePoint list `P06 Review Queue` | **Done** — 31 cases, all review columns |
-| Canvas app `P06 Review App` | **Done and published** — browse, review, dashboard, plus a working **Request approval** button that calls F2. Verified in the published app: CL-7020 → `Approval: Pending` in the app and in the list. |
-| F1 Python report/receipt client | **Done** — manual OneDrive bridge, folder-sync mode + HTTP variant |
-| F1 Power Automate flow | **Built and verified for a new run** — report → Excel row → `recorded` receipt → Python validated it. Known issues: (1) the Excel `tblProjectRuns` table has been cleaned (verified download: header + the single valid `a7bd91b5-…` row, table ref `A1:J2`); (2) OneDrive stores `.json` uploads as `application/octet-stream`, which Parse JSON rejects — the Python client therefore writes `report_<run_id>.txt` (JSON content), which parses correctly; (3) duplicate detection verified live: re-uploading the same `report_<run_id>.txt` returned a `duplicate` receipt and added no new row (Condition: `length(body('List_rows_present_in_a_table')?['value']) is greater than 0`, with both operands entered as fx tokens). The `tblProjectRuns` table now holds exactly one clean run row (`A1:J2`), verified by SHA-256 after the final upload. |
-| F2 Power Automate flow (`P06_F2_Request_Approval`) | **Built and verified end-to-end** — Power Apps (V2) trigger (`itemId`, read as `triggerBody()?['text']`), `Get item`, guard `Condition` (blocks items already `Pending`/`Approved`), `Update item` (`Pending` for High / `NotRequired` for Medium + `ApprovalDate`), `Respond`, High-severity approval branch (`Start and wait for an approval`), and write-back of `Approved`/`Rejected`, approver comment and timestamp. Verified with CL-7010 (High): `Pending` → approval → `Approved` + `"comment test 3"`. Called from the app as `'PowerAppV2->Getitem,Condition'` (Power Fx keeps the original identifier after the rename). Caveat: the designer occasionally drops parameters on save — always reload and confirm. |
-| F3 Power Automate flow | **Built and verified** — SharePoint trigger on `P06 Review Queue` with trigger condition `Status = Resolved`; sends a notification email. Live test run succeeded (email action `Succeeded`). |
-| Human review of all 31 cases | **Done** — all 31 decided (`Confirmed` / `FalsePositive`) with confirmed codes and notes in `P06 Review Queue`; 3 Medium cases resolved (F3 notifications fired). Precision: R1 1.0, R2 1.0, **R3 0.43**, R4 1.0, R5 1.0 |
-| X4 data-quality report | **Done** |
-| X6 CI | Workflow ready; GitHub repo/badge/evidence pending |
+| Local pipeline (validation, API, Gemini, rules, SQLite, Q1–Q5) | **Done** — 66 rows → 60 accepted / 6 rejected, 0 Gemini failures, 100% dev-set accuracy |
+| SharePoint list `P06 Review Queue` | **Done** — 31 cases, all context/review/approval columns |
+| Canvas app `P06 Review App` | **Done and published** — browse, review, dashboard, and a working **Request approval** button calling F2. Verified in the published app (CL-7020, CL-7024 → `Approval: Pending` in app and list). |
+| F1 report/receipt client | **Done** — OneDrive file-drop, folder-sync mode and HTTP variant |
+| F1 Power Automate flow (`P06 F1 Run Report`) | **Done and verified** — report → Excel row → `recorded` receipt → Python validated. Duplicate path verified live: re-uploading the same report returned `duplicate` and added **no** row. Table holds one clean run (`A1:J2`). |
+| F2 Power Automate flow (`P06_F2_Request_Approval`) | **Done and verified end-to-end** — Power Apps (V2) trigger, guard, `Pending`/`NotRequired` + date, `Respond`, High-severity approval, write-back of outcome, comment and timestamp (CL-7010 → `Approved` + comment). |
+| F3 Power Automate flow (`P06 F3 Resolved Case Notification`) | **Done and verified** — SharePoint trigger on `P06 Review Queue` with trigger condition `Status = Resolved`; notification email. Live runs succeeded (including 3 real resolutions in the review round). |
+| Human review of all 31 cases | **Done** — 31 decisions with confirmed codes and notes; import validated with no problems. Precision: R1 1.00, R2 1.00, **R3 0.43**, R4 1.00, R5 1.00 |
+| R3 tuning | **Done** — business tolerance 45 days: precision 0.43 → 1.00, cases 31 → 30 |
+| Submission exports | **Done** — `exports/` holds the `.msapp` and three flow packages |
+| X4 data-quality report | **Done** — `output/data_quality.html` |
+| X6 CI | Workflow ready; GitHub repository and badge evidence pending |
 
 Detailed build instructions:
 
 - `docs/APP_BUILD_GUIDE.md` — screens, control names, Power Fx, choice-field fixes.
-- `docs/FLOW_BUILD_GUIDE.md` — F1 manual/HTTP bridge, F2 approval, F3 monthly PDF.
+- `docs/FLOW_BUILD_GUIDE.md` — F1 file-drop/HTTP, F2 approval, F3 notification.
+- `docs/REVIEW_PACK.md` — per-case facts and the recorded review decisions.
 
 ## 1. Architecture
 
@@ -64,6 +67,18 @@ fallback is documented in section 7.
   - `FLOW_URL` (only when using the HTTP variant of F1)
   - `GRAPH_TOKEN` (only for the Graph-based transport)
 
+```text
+main.py                 CLI: pipeline, reports, review import, tuning
+src/                    validation, API client, Gemini, rules, DB, reports
+tests/                  99 pytest tests (validation, rules, reviews, flows, tuning)
+data/                   claims + master data (team and solo scopes)
+templates/              Excel template for tblProjectRuns
+docs/                   app/flow build guides, review pack, brief, checklist
+exports/                .msapp and the three flow packages
+output/                 generated CSV/SQLite/HTML (not hand-edited)
+powerplatform/          list/app/flow hand-off notes
+```
+
 ## 3. Commands
 
 | Purpose | Command |
@@ -91,6 +106,9 @@ fallback is documented in section 7.
 | Flags | R1=6, R2=12, R3=7, R4=6, R5=7 |
 | Cases | 31 (12 High, 19 Medium) |
 | Gemini dev-set accuracy | receipt_status 100%, personal_items_included 100%, shared_with_others 100% |
+| Review round | 31/31 decided: 30 Confirmed, 1 FalsePositive; no import validation problems |
+| Rule precision (30-day default) | R1 1.00, R2 1.00, R3 0.43, R4 1.00, R5 1.00 |
+| Rule precision (45-day tolerance) | R3 1.00; cases 31 → 30 |
 
 ## 5. Database schema
 
@@ -231,8 +249,9 @@ table, R3 chart and before/after discussion now use real reviewer decisions.
   columns, rejected rows by reason and three observations. Implemented in
   `src/data_quality.py`.
 - **X6 — continuous integration:** `.github/workflows/ci.yml` runs `ruff` and
-  `pytest` on every push. The badge will be added after the GitHub repository is
-  created; a failing run and its fix will be linked in the final README.
+  the full `pytest` suite on every push. The workflow is ready in the repo; the
+  public repository, a deliberately failing run and its fix will be linked here
+  once the code is pushed.
 
 ## 10. Known limitations
 
@@ -243,7 +262,9 @@ table, R3 chart and before/after discussion now use real reviewer decisions.
   and requires admin approval for Microsoft Graph Command Line Tools. The
   project therefore uses either a manually supplied token or the manual bridge.
 - The SharePoint connector in Power Apps shows a “per user plan” warning; the
-  app preview works, but data-bound playback must be verified before grading.
+  **published** app was exercised in the browser (browse → review → request
+  approval → pending), so data-bound playback is verified, but the tenant may
+  still show the licence warning.
 - The Power Automate designer intermittently drops actions or individual action
   parameters when saving (observed repeatedly in the F2 flow). After any edit,
   reload the flow and confirm the action/parameter is still present before
@@ -254,8 +275,44 @@ table, R3 chart and before/after discussion now use real reviewer decisions.
   folder-sync mode is ready for a Windows/macOS/synced setup, and the manual
   bridge is the current demo fallback. The instructor approved this limitation.
 - OneDrive stores browser-uploaded `.json` files as `application/octet-stream`,
-  which `Parse JSON` rejects. Upload the run report as `.txt` (the content stays
-  JSON) or set the file's content type to `application/json`.
-- The F1 Excel row values must be inserted as dynamic-content tokens, not typed
-  `@{...}` text; otherwise they are stored literally and the Excel duplicate
-  filter never matches.
+  which `Parse JSON` rejects. The client therefore uploads the run report as
+  `report_<run_id>.txt` with JSON content, which parses correctly.
+- F2's Power Fx identifier is `'PowerAppV2->Getitem,Condition'` even though the
+  flow is displayed as `P06_F2_Request_Approval`; renaming a flow in Power
+  Automate updates the display name but not the app's binding.
+
+## 11. Demo walkthrough (20 minutes)
+
+| # | Step | Evidence to show |
+|---|---|---|
+| 1 | `.venv/bin/python main.py --scope team` | 66 → 60/6, 0 Gemini failures, 31 cases |
+| 2 | `sqlite3 output/project.sqlite` Q1–Q5 | the five queries return the expected aggregates |
+| 3 | `output/data_quality.html` (X4) | profiles, rejected rows by reason, observations |
+| 4 | Open the published app (browse screen) | 31 cases, severity/status filters, search |
+| 5 | Open one case, set decision + note, Save review | `ReviewDecision`/`ConfirmedCodes`/`ReviewerNotes` in the list |
+| 6 | Resolve a Medium case | F3 run succeeds; notification email arrives |
+| 7 | On a High case press **Request approval** | app shows `Approval: Pending`; list gets `Pending` + date |
+| 8 | Approve in **Approvals → Received** | list gets `Approved` + comment + timestamp |
+| 9 | Upload `report_<run_id>.txt` to `P06/outbox` | Excel row added, `recorded` receipt written |
+| 10 | Upload the same report again | `duplicate` receipt, no new row |
+| 11 | `--import-reviews` + `--tuned-late-days 45` | precision table and R3 before/after |
+
+Notes for the presenter:
+
+- The F1 upload is the manual OneDrive bridge (no premium HTTP trigger).
+- F2 only sends an approval for **High** cases; Medium writes `NotRequired`.
+- F2 refuses items that already have an approval status — that is the guard, not
+  a bug.
+
+## 12. Submission checklist
+
+- [x] Source code, tests (99), `ruff` clean
+- [x] `exports/bcodjia_review_app.msapp`
+- [x] `exports/P06_F1_RunReport.zip`, `P06_F2_RequestApproval.zip`,
+      `P06_F3_ResolvedCaseNotification.zip`
+- [x] Review round recorded in the list and imported (`output/reviews_export.csv`)
+- [x] Precision and R3 before/after (`output/rule_precision.csv`,
+      `output/tuning_before_after.csv`)
+- [x] X4 data-quality report (`output/data_quality.html`)
+- [ ] GitHub repository pushed and CI badge pointed at it
+- [ ] Teammate name filled in at the top of this file
