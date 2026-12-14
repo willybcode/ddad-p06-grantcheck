@@ -1,0 +1,31 @@
+CaseID,Severity,RiskScore,ReasonCodes,Status,ParticipantAlias,CategoryName,Amount,Currency,AmountHUF,receipt_status
+CL-7001,High,0.9,OVER_CATEGORY_CAP,New,Nóra Balogh,"Long-distance travel (flight, train, bus)",523.56,CHF,202236,copy
+CL-7010,High,0.9,OVER_CATEGORY_CAP,New,Bálint Takács,Accommodation,529.02,CHF,205292,original
+CL-7020,High,0.9,BUDGET_EXCEEDED,New,Máté Kiss,"Long-distance travel (flight, train, bus)",404.47,EUR,146248,original
+CL-7024,High,0.9,OVER_CATEGORY_CAP;RECEIPT_PROBLEM,New,Zsófia Varga,Meals,331.65,PLN,27922,missing
+CL-7025,High,0.9,BUDGET_EXCEEDED,New,Máté Kiss,Conference or course fee,150517,HUF,150517,original
+CL-7032,High,0.9,BUDGET_EXCEEDED,New,Máté Kiss,Accommodation,127213,HUF,127213,copy
+CL-7035,High,0.9,OVER_CATEGORY_CAP;SHARED_MEAL_OR_TRANSPORT,New,Kata Szabó,Meals,101.82,EUR,35910,original
+CL-7037,High,0.9,OVER_CATEGORY_CAP,New,Levente Horváth,Accommodation,490.79,EUR,178770,copy
+CL-7039,High,0.9,BUDGET_EXCEEDED,New,Máté Kiss,Accommodation,319.83,EUR,115644,original
+CL-7045,High,0.9,BUDGET_EXCEEDED,New,Máté Kiss,Conference or course fee,1649.35,PLN,139271,original
+CL-7052,High,0.9,OVER_CATEGORY_CAP,New,Zsófia Varga,Accommodation,13603,CZK,204295,original
+CL-7053,High,0.9,BUDGET_EXCEEDED,New,Máté Kiss,Accommodation,342.36,EUR,124458,original
+CL-7003,Medium,0.6,LATE_SUBMISSION,New,Bálint Takács,"Local transport (taxi, metro, bus)",620,CZK,9272,original
+CL-7005,Medium,0.6,RECEIPT_PROBLEM,New,Ádám Farkas,Accommodation,5351,CZK,78159,original
+CL-7012,Medium,0.6,RECEIPT_PROBLEM,New,Ádám Farkas,Accommodation,217.41,EUR,76991,missing
+CL-7013,Medium,0.6,SHARED_MEAL_OR_TRANSPORT,New,Bálint Takács,Meals,980,CZK,14737,original
+CL-7015,Medium,0.6,SHARED_MEAL_OR_TRANSPORT,New,Ádám Farkas,Meals,19758,HUF,19758,original
+CL-7016,Medium,0.6,LATE_SUBMISSION,New,Nóra Balogh,Accommodation,5101,CZK,76401,original
+CL-7017,Medium,0.6,RECEIPT_PROBLEM;SHARED_MEAL_OR_TRANSPORT,New,Réka Tóth,Meals,35.22,CHF,13727,missing
+CL-7022,Medium,0.6,RECEIPT_PROBLEM,New,Zsófia Varga,"Local transport (taxi, metro, bus)",12.71,EUR,4455,missing
+CL-7023,Medium,0.6,RECEIPT_PROBLEM,New,Zsófia Varga,Accommodation,165.62,GBP,70398,missing
+CL-7026,Medium,0.6,RECEIPT_PROBLEM,New,Réka Tóth,Conference or course fee,4151,CZK,62365,copy
+CL-7029,Medium,0.6,LATE_SUBMISSION,New,Bálint Takács,"Local transport (taxi, metro, bus)",19.8,CHF,7668,original
+CL-7031,Medium,0.6,RECEIPT_PROBLEM,New,Zsófia Varga,"Long-distance travel (flight, train, bus)",8245,CZK,124156,original
+CL-7038,Medium,0.6,RECEIPT_PROBLEM;SHARED_MEAL_OR_TRANSPORT,New,Gergő Molnár,"Local transport (taxi, metro, bus)",2518,HUF,2518,missing
+CL-7040,Medium,0.6,SHARED_MEAL_OR_TRANSPORT,New,Ádám Farkas,"Local transport (taxi, metro, bus)",8.71,EUR,3108,copy
+CL-7048,Medium,0.6,RECEIPT_PROBLEM,New,Ádám Farkas,"Long-distance travel (flight, train, bus)",139.63,GBP,58509,missing
+CL-7057,Medium,0.6,SHARED_MEAL_OR_TRANSPORT,New,Lilla Papp,Meals,28.2,CHF,11032,copy
+CL-7058,Medium,0.6,RECEIPT_PROBLEM,New,Ádám Farkas,Accommodation,980.49,PLN,80381,missing
+CL-7059,Medium,0.6,RECEIPT_PROBLEM,New,Lilla Papp,Conference or course fee,165.21,EUR,59935,copy

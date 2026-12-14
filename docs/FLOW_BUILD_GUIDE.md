@@ -118,7 +118,7 @@ This is the instructor’s suggested approach and the best extra-credit variant.
   --receipts /path/to/OneDrive/P06/receipts
 ```
 
-3. Python writes `report_<run_id>.json` directly into the synced outbox.
+3. Python writes `report_<run_id>.txt` directly into the synced outbox.
 4. OneDrive uploads it; the flow writes the Excel row and
    `receipt_<run_id>.json`; OneDrive downloads the receipt.
 5. Python polls the local receipts folder, validates the receipt, and saves
@@ -134,9 +134,9 @@ OneDrive sync client, so the manual bridge below is the fallback.
 .venv/bin/python main.py --scope team --send-report
 ```
 
-This writes `output/report_<run_id>.json` and `output/flow_request.json`.
+This writes `output/report_<run_id>.txt` and `output/flow_request.json`.
 
-1. Upload `report_<run_id>.json` to OneDrive **`P06/outbox`**.
+1. Upload `report_<run_id>.txt` to OneDrive **`P06/outbox`**.
 2. Wait for the flow run to finish.
 3. Download `P06/receipts/receipt_<run_id>.json` to
    `output/flow_receipt.json`.

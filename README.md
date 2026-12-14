@@ -13,12 +13,12 @@ Members: Bill Tucker, **[teammate name]** · Version: **team**
 | Local pipeline (validation, API, Gemini, rules, SQLite, Q1–Q5) | **Done** — 66/60/6, 0 Gemini failures, 100% dev accuracy |
 | Review import, precision, R3 tuning | **Done** — verified with a synthetic review set (R3 0.43 → 1.00) |
 | SharePoint list `P06 Review Queue` | **Done** — 31 cases, all review columns |
-| Canvas app `P06 Review App` | **Done and published** — browse, review, dashboard |
+| Canvas app `P06 Review App` | **Done and published** — browse, review, dashboard, plus a working **Request approval** button that calls F2. Verified in the published app: CL-7020 → `Approval: Pending` in the app and in the list. |
 | F1 Python report/receipt client | **Done** — manual OneDrive bridge, folder-sync mode + HTTP variant |
-| F1 Power Automate flow | **Built and verified for a new run** — report → Excel row → `recorded` receipt → Python validated it. Known issues: the Excel row values were entered as literal `@{...}` text instead of tokens, so the duplicate check does not match; the row fields must be re-entered with real dynamic-content tokens. |
-| F2 Power Automate flow | **Partially built** in the tenant: Power Apps (V2) trigger with `itemId`, SharePoint `Get item` (`P06 Review Queue`), guard `Condition` (Status not Resolved; ApprovalStatus not Pending/Approved). Remaining: Medium/High branch actions, `Respond`, approval, write-back. |
-| F3 Power Automate flow | **Build guide ready** — `docs/FLOW_BUILD_GUIDE.md` |
-| Human review of all 31 cases | **Next** — then import, precision, tuning |
+| F1 Power Automate flow | **Built and verified for a new run** — report → Excel row → `recorded` receipt → Python validated it. Known issues: (1) the Excel `tblProjectRuns` table has been cleaned (verified download: header + the single valid `a7bd91b5-…` row, table ref `A1:J2`); (2) OneDrive stores `.json` uploads as `application/octet-stream`, which Parse JSON rejects — the Python client therefore writes `report_<run_id>.txt` (JSON content), which parses correctly; (3) duplicate detection verified live: re-uploading the same `report_<run_id>.txt` returned a `duplicate` receipt and added no new row (Condition: `length(body('List_rows_present_in_a_table')?['value']) is greater than 0`, with both operands entered as fx tokens). One stale duplicate row from pre-fix tests remains in the table until the file lock clears. |
+| F2 Power Automate flow (`P06_F2_Request_Approval`) | **Built and verified end-to-end** — Power Apps (V2) trigger (`itemId`, read as `triggerBody()?['text']`), `Get item`, guard `Condition` (blocks items already `Pending`/`Approved`), `Update item` (`Pending` for High / `NotRequired` for Medium + `ApprovalDate`), `Respond`, High-severity approval branch (`Start and wait for an approval`), and write-back of `Approved`/`Rejected`, approver comment and timestamp. Verified with CL-7010 (High): `Pending` → approval → `Approved` + `"comment test 3"`. Called from the app as `'PowerAppV2->Getitem,Condition'` (Power Fx keeps the original identifier after the rename). Caveat: the designer occasionally drops parameters on save — always reload and confirm. |
+| F3 Power Automate flow | **Built and verified** — SharePoint trigger on `P06 Review Queue` with trigger condition `Status = Resolved`; sends a notification email. Live test run succeeded (email action `Succeeded`). |
+| Human review of all 31 cases | **Done** — all 31 decided (`Confirmed` / `FalsePositive`) with confirmed codes and notes in `P06 Review Queue`; 3 Medium cases resolved (F3 notifications fired). Precision: R1 1.0, R2 1.0, **R3 0.43**, R4 1.0, R5 1.0 |
 | X4 data-quality report | **Done** |
 | X6 CI | Workflow ready; GitHub repo/badge/evidence pending |
 
@@ -175,10 +175,12 @@ erDiagram
   - `Screen1` — browse: gallery sorted by `RiskScore`, Severity and Status
     filters, CaseID/participant search, Dashboard button.
   - `Screen2` — review: all context columns, decision, notes, confirmed codes,
-    Start review, Save review, Resolve, Back, Refresh approval.
+    Start review, Save review, Resolve, Back, Refresh approval, and
+    **Request approval** (calls F2 with `varCase.ID` and shows the flow's
+    `message`).
   - `Screen3` — dashboard: total, High, New, In review and Resolved counts.
 - F1: **OneDrive file-drop fallback** — standard `When a file is created`
-  trigger; Python writes `report_<run_id>.json` to `P06/outbox`, the flow writes
+  trigger; Python writes `report_<run_id>.txt` to `P06/outbox`, the flow writes
   the Excel row and `receipt_<run_id>.json` to `P06/receipts`. The HTTP trigger
   is premium and unavailable. The Python client supports:
   - **automatic folder-sync mode** (preferred): write directly into a locally
@@ -186,30 +188,37 @@ erDiagram
   - **manual bridge**: upload the report and download the receipt;
   - **HTTP**: if a premium URL is available.
   The exact flow actions/expressions are in `docs/FLOW_BUILD_GUIDE.md`.
-- F2: approval flow (Power Apps V2 trigger → Approvals → write back to the
-  list); the app already has the approval-state fields and Refresh button, and
-  the guide documents the Create/Respond/Wait pattern.
-- F3: own flow — monthly PDF summary from a Word template, saved to OneDrive;
-  guide in `docs/FLOW_BUILD_GUIDE.md`.
+- F2: **built and verified** — Power Apps (V2) trigger (`itemId`), guard,
+  status update (`Pending` / `NotRequired` + date), `Respond`, High-severity
+  approval request, then write-back of outcome, approver comment and timestamp.
+  Tested with CL-7010: `Pending` → approval → `Approved` + comment.
+- F3: **built and verified** — SharePoint `When an item is created or modified`
+  on `P06 Review Queue` with trigger condition `Status = Resolved`; sends the
+  notification email (live run succeeded).
 
-The flows still need to be built in the browser and exported as packages. The
-app is saved and published; export it as `<student_id>_review_app.msapp`.
+Flow exports still need to be produced as packages, and the app exported as
+`<student_id>_review_app.msapp`.
 
 ## 8. Feedback loop
 
 - Every case is reviewed in the app. `ConfirmedCodes` and `ReviewerNotes` are
-  recorded for each case.
+  recorded for each case. The per-case briefing, facts and rationale for the
+  completed round are in `docs/REVIEW_PACK.md`.
 - Export the list and run `--import-reviews`; the import writes
   `output/reviews.csv` and reports unknown cases, missing decisions, invalid
-  codes and decision/code mismatches.
-- `output/rule_precision.csv` comes from the `-- PRECISION` query.
+  codes and decision/code mismatches. The completed round was imported from the
+  live list export (`output/reviews_export.csv`, 31 rows, no validation problems).
+- `output/rule_precision.csv` comes from the `-- PRECISION` query. Measured after
+  the review round: R1 1.00, R2 1.00, **R3 0.43**, R4 1.00, R5 1.00.
 - R3 is tuned against the business tolerance: 31–45 days are tolerated, so the
   tuned threshold is **45 days**. The default remains 30 days.
 - `--tuned-late-days 45` writes `output/tuned/flags.csv`,
-  `output/tuned/cases.csv` and `output/tuning_before_after.csv`.
+  `output/tuned/cases.csv` and `output/tuning_before_after.csv`; the measured
+  before/after is R3 precision **0.43 → 1.00** (7 flags / 3 confirmed →
+  3 flags / 3 confirmed) with 31 → 30 cases.
 
-The precision table, R3 chart and before/after discussion will be updated after
-the human review is completed.
+The review round replaced the earlier synthetic review set, so the precision
+table, R3 chart and before/after discussion now use real reviewer decisions.
 
 ## 9. Extensions
 
@@ -231,6 +240,10 @@ the human review is completed.
   project therefore uses either a manually supplied token or the manual bridge.
 - The SharePoint connector in Power Apps shows a “per user plan” warning; the
   app preview works, but data-bound playback must be verified before grading.
+- The Power Automate designer intermittently drops actions or individual action
+  parameters when saving (observed repeatedly in the F2 flow). After any edit,
+  reload the flow and confirm the action/parameter is still present before
+  testing.
 - The Gemini free tier is rate-limited; a 4-second interval is used.
 - Only synthetic course data is sent to Gemini.
 - The local Linux environment has no official OneDrive sync client; the

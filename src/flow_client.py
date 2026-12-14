@@ -1,7 +1,10 @@
 """F1 report/receipt contract for the OneDrive file-drop flow.
 
 The course account has no Power Automate Premium, so the default transport is a
-manual OneDrive drop: Python writes ``report_<run_id>.json``, the flow writes
+manual OneDrive drop: Python writes ``report_<run_id>.txt`` (JSON content; the
+``.txt`` extension is deliberate — OneDrive/SharePoint uploads ``.json`` files
+as ``application/octet-stream``, which the flow's Parse JSON action rejects,
+while ``.txt`` arrives as text and parses fine), the flow writes
 ``receipt_<run_id>.json``, and Python validates the downloaded receipt.  The
 same contract can be sent to an HTTP-triggered flow when ``FLOW_URL`` exists.
 """
@@ -43,7 +46,7 @@ def build_report(summary, *, run_id: str | None = None, generated_at: str | None
 def write_request(report: dict, output_dir: Path) -> tuple[Path, Path]:
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
-    run_path = output_dir / f"report_{report['run_id']}.json"
+    run_path = output_dir / f"report_{report['run_id']}.txt"
     request_path = output_dir / "flow_request.json"
     payload = json.dumps(report, indent=2)
     run_path.write_text(payload, encoding="utf-8")
@@ -71,7 +74,7 @@ def send_via_folder(
     outbox.mkdir(parents=True, exist_ok=True)
     receipts.mkdir(parents=True, exist_ok=True)
 
-    report_path = outbox / f"report_{report['run_id']}.json"
+    report_path = outbox / f"report_{report['run_id']}.txt"
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     receipt_path = receipts / f"receipt_{report['run_id']}.json"
 

@@ -172,19 +172,34 @@ Notify("Approval state refreshed.", NotificationType.Success)
 Navigate(BrowseScreen, ScreenTransition.Fade)
 ```
 
-Add a **Request approval** button after F2 exists:
+Add a **Request approval** button (`btnRequestApproval`, text `"Request approval"`,
+X=380, Y=550, Width=160, Height=40) after F2 exists:
 
 ```powerfx
 Set(
     varApproval,
-    P06_F2_RequestApproval.Run(varCase.ID)
+    'PowerAppV2->Getitem,Condition'.Run(varCase.ID)
 );
 Refresh('P06 Review Queue');
 Set(varCase, LookUp('P06 Review Queue', Title = varCase.Title));
 Notify(varApproval.message, NotificationType.Success)
 ```
 
-(The flow name and response fields must match the exported F2 flow.)
+Notes:
+
+- Power Fx strips spaces from flow names, so the flow displayed as
+  `PowerAppV2 -> Get item,Condition` is referenced as
+  `'PowerAppV2->Getitem,Condition'`. Verify the exact identifier in the
+  **Power Automate** pane: the row under *In your app* shows both the display
+  name and the formula name.
+- The flow has since been renamed to **`P06_F2_Request_Approval`**. Renaming a
+  flow in Power Automate updates its display name but **not** the identifier the
+  app was built against: the formula above keeps working and the app must keep
+  using `'PowerAppV2->Getitem,Condition'` unless the flow is removed from the
+  app and re-added.
+- The response fields of F2 are `accepted`, `message`, `approvalStatus`.
+- Add the flow via the left rail **More → Power Automate → Add flow**; flows do
+  not appear in the *Add data* connector dialog.
 
 ## 3. Dashboard screen (`DashboardScreen`)
 

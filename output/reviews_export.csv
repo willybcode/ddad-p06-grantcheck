@@ -1,0 +1,32 @@
+CaseID,ReviewDecision,ConfirmedCodes,ReviewerNotes,Status
+CL-7001,Confirmed,OVER_CATEGORY_CAP,"202,236 HUF is 22,236 HUF above the 180,000 HUF cap for this category.",InReview
+CL-7003,Confirmed,LATE_SUBMISSION,Submitted 59 days after the expense; beyond the 45-day tolerance.,Resolved
+CL-7005,Confirmed,RECEIPT_PROBLEM,Claim includes non-reimbursable private items (personal items on the receipt).,InReview
+CL-7010,Confirmed,OVER_CATEGORY_CAP,"205,292 HUF is 65,292 HUF above the 140,000 HUF cap for this category.",InReview
+CL-7012,Confirmed,RECEIPT_PROBLEM,No receipt was provided.,InReview
+CL-7013,Confirmed,SHARED_MEAL_OR_TRANSPORT,"Receipt covers meals/transport shared with other people, which is not reimbursable.",InReview
+CL-7015,Confirmed,SHARED_MEAL_OR_TRANSPORT,"Receipt covers meals/transport shared with other people, which is not reimbursable.",InReview
+CL-7016,Confirmed,LATE_SUBMISSION,Submitted 58 days after the expense; beyond the 45-day tolerance.,Resolved
+CL-7017,Confirmed,RECEIPT_PROBLEM;SHARED_MEAL_OR_TRANSPORT,"No receipt was provided. Receipt covers meals/transport shared with other people, which is not reimbursable.",InReview
+CL-7020,Confirmed,BUDGET_EXCEEDED,"Participant total 803,351 HUF exceeds the 550,000 HUF mobility budget.",InReview
+CL-7022,Confirmed,RECEIPT_PROBLEM,"No receipt was provided. Submitted 45 days after the expense, within the 45-day tolerance (business rule).",InReview
+CL-7023,Confirmed,RECEIPT_PROBLEM,No receipt was provided.,InReview
+CL-7024,Confirmed,OVER_CATEGORY_CAP;RECEIPT_PROBLEM,"27,922 HUF is 2,922 HUF above the 25,000 HUF cap for this category. No receipt was provided.",InReview
+CL-7025,Confirmed,BUDGET_EXCEEDED,"Participant total 803,351 HUF exceeds the 550,000 HUF mobility budget.",InReview
+CL-7026,Confirmed,RECEIPT_PROBLEM,Claim includes non-reimbursable private items (personal items on the receipt).,InReview
+CL-7029,Confirmed,LATE_SUBMISSION,Submitted 58 days after the expense; beyond the 45-day tolerance.,InReview
+CL-7031,Confirmed,RECEIPT_PROBLEM,Claim includes non-reimbursable private items (personal items on the receipt).,InReview
+CL-7032,Confirmed,BUDGET_EXCEEDED,"Participant total 803,351 HUF exceeds the 550,000 HUF mobility budget.",InReview
+CL-7035,Confirmed,OVER_CATEGORY_CAP;SHARED_MEAL_OR_TRANSPORT,"35,910 HUF is 10,910 HUF above the 25,000 HUF cap for this category. Receipt covers meals/transport shared with other people, which is not reimbursable.",InReview
+CL-7037,Confirmed,OVER_CATEGORY_CAP,"178,770 HUF is 38,770 HUF above the 140,000 HUF cap for this category. Submitted 31 days after the expense, within the 45-day tolerance (business rule).",InReview
+CL-7038,Confirmed,RECEIPT_PROBLEM;SHARED_MEAL_OR_TRANSPORT,"No receipt was provided. Receipt covers meals/transport shared with other people, which is not reimbursable.",InReview
+CL-7039,Confirmed,BUDGET_EXCEEDED,"Participant total 803,351 HUF exceeds the 550,000 HUF mobility budget.",InReview
+CL-7040,Confirmed,SHARED_MEAL_OR_TRANSPORT,"Receipt covers meals/transport shared with other people, which is not reimbursable.",InReview
+CL-7045,Confirmed,BUDGET_EXCEEDED,"Participant total 803,351 HUF exceeds the 550,000 HUF mobility budget.",InReview
+CL-7048,Confirmed,RECEIPT_PROBLEM,"No receipt was provided. Submitted 40 days after the expense, within the 45-day tolerance (business rule).",InReview
+CL-7052,Confirmed,OVER_CATEGORY_CAP,"204,295 HUF is 64,295 HUF above the 140,000 HUF cap for this category.",InReview
+CL-7053,Confirmed,BUDGET_EXCEEDED,"Participant total 803,351 HUF exceeds the 550,000 HUF mobility budget.",InReview
+CL-7056,FalsePositive,,"Submitted 34 days after the expense, within the 45-day tolerance (business rule).",Resolved
+CL-7057,Confirmed,SHARED_MEAL_OR_TRANSPORT,"Receipt covers meals/transport shared with other people, which is not reimbursable.",InReview
+CL-7058,Confirmed,RECEIPT_PROBLEM,No receipt was provided.,InReview
+CL-7059,Confirmed,RECEIPT_PROBLEM,Claim includes non-reimbursable private items (personal items on the receipt).,InReview

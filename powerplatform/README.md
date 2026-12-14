@@ -45,7 +45,7 @@ Export it from the maker portal:
   writes the receipt; OneDrive downloads it; Python polls and validates it.
 - **Manual bridge** (current Linux fallback): run
   `.venv/bin/python main.py --scope team --send-report`, upload
-  `output/report_<run_id>.json` to `P06/outbox`, download the receipt to
+  `output/report_<run_id>.txt` to `P06/outbox`, download the receipt to
   `output/flow_receipt.json`, then run
   `.venv/bin/python main.py --scope team --check-receipt output/flow_receipt.json`.
 

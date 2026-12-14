@@ -76,7 +76,7 @@ def test_build_report():
 def test_write_request_paths(tmp_path):
     report = build_report(summary(), run_id="r1")
     run_path, request_path = write_request(report, tmp_path)
-    assert run_path == tmp_path / "report_r1.json"
+    assert run_path == tmp_path / "report_r1.txt"
     assert request_path == tmp_path / "flow_request.json"
     assert json.loads(run_path.read_text()) == report
     assert json.loads(request_path.read_text()) == report
@@ -154,7 +154,7 @@ def test_send_via_folder_reads_synced_receipt(tmp_path):
     )
     receipt = send_via_folder(report, outbox, receipts, timeout=1, poll_interval=0.01)
     assert receipt["status"] == "recorded"
-    assert (outbox / "report_r1.json").exists()
+    assert (outbox / "report_r1.txt").exists()
 
 
 def test_send_via_folder_times_out(tmp_path):
