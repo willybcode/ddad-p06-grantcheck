@@ -54,9 +54,19 @@ Create an **automated cloud flow** named **`P06 F1 Run Report`**.
 3. **Excel Online (Business) → List rows present in a table**
    - File: `P06/project_runs.xlsx`
    - Table: `tblProjectRuns`
-   - Filter Query: `RunID eq '@{body('Parse_JSON')?['run_id']}'`
+   - Filter Query: *leave empty in the implemented flow* — the duplicate test is
+     done in the Condition below over all rows (equivalent, and it avoids the
+     OData string-quoting pitfalls). If you prefer server-side filtering, set
+     `RunID eq '@{body('Parse_JSON')?['run_id']}'` and compare the row count to 0.
 
-4. **Condition** — `length(body('List_rows_present_in_a_table')?['value'])` **is greater than** `0`
+4. **Condition** — the left side must be a real **fx** expression (in the new
+   designer: field → fx → paste → Add), not plain text:
+
+   ```
+   if(contains(string(body('List_rows_present_in_a_table')?['value']), body('Parse_JSON')?['run_id']), 'yes', 'no')
+   ```
+
+   `is equal to` `yes` (right side: plain `yes`, committed with Tab/blur).
 
    **If yes (duplicate):**
    - **SharePoint → Create file** (or OneDrive → Create file)

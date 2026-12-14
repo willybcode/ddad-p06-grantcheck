@@ -1,7 +1,7 @@
 CaseID,ReviewDecision,ConfirmedCodes,ReviewerNotes,Status
 CL-7001,Confirmed,OVER_CATEGORY_CAP,"202,236 HUF is 22,236 HUF above the 180,000 HUF cap for this category.",InReview
 CL-7003,Confirmed,LATE_SUBMISSION,Submitted 59 days after the expense; beyond the 45-day tolerance.,Resolved
-CL-7005,Confirmed,RECEIPT_PROBLEM,Claim includes non-reimbursable private items (personal items on the receipt).,InReview
+CL-7005,Confirmed,RECEIPT_PROBLEM,Claim includes non-reimbursable private items (personal items on the receipt).,Resolved
 CL-7010,Confirmed,OVER_CATEGORY_CAP,"205,292 HUF is 65,292 HUF above the 140,000 HUF cap for this category.",InReview
 CL-7012,Confirmed,RECEIPT_PROBLEM,No receipt was provided.,InReview
 CL-7013,Confirmed,SHARED_MEAL_OR_TRANSPORT,"Receipt covers meals/transport shared with other people, which is not reimbursable.",InReview

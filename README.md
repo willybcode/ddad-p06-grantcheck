@@ -14,7 +14,7 @@ Members: Bill Codjia, **Maleki Mohammadali** · Version: **team**
 | SharePoint list `P06 Review Queue` | **Done** — 31 cases, all context/review/approval columns |
 | Canvas app `P06 Review App` | **Done and published** — browse, review, dashboard, and a working **Request approval** button calling F2. Verified in the published app (CL-7020, CL-7024 → `Approval: Pending` in app and list). |
 | F1 report/receipt client | **Done** — OneDrive file-drop, folder-sync mode and HTTP variant |
-| F1 Power Automate flow (`P06 F1 Run Report`) | **Done and verified** — report → Excel row → `recorded` receipt → Python validated. Duplicate path verified live: re-uploading the same report returned `duplicate` and added **no** row. Table holds one clean run (`A1:J2`). |
+| F1 Power Automate flow (`P06 F1 Run Report`) | **Done and verified** — report → Excel row → `recorded` receipt → Python validated. Duplicate path verified live: re-uploading the same report returned `duplicate` and added **no** row (Condition: `if(contains(string(body('List_rows_present_in_a_table')?['value']), body('Parse_JSON')?['run_id']), 'yes', 'no')` **is equal to** `yes`, entered as an fx token). Table holds two clean runs (`A1:J3`). |
 | F2 Power Automate flow (`P06_F2_Request_Approval`) | **Done and verified end-to-end** — Power Apps (V2) trigger, guard, `Pending`/`NotRequired` + date, `Respond`, High-severity approval, write-back of outcome, comment and timestamp (CL-7010 → `Approved` + comment). |
 | F3 Power Automate flow (`P06 F3 Resolved Case Notification`) | **Done and verified** — SharePoint trigger on `P06 Review Queue` with trigger condition `Status = Resolved`; notification email. Live runs succeeded (including 3 real resolutions in the review round). |
 | Human review of all 31 cases | **Done** — 31 decisions with confirmed codes and notes; import validated with no problems. Precision: R1 1.00, R2 1.00, **R3 0.43**, R4 1.00, R5 1.00 |
@@ -302,10 +302,16 @@ table, R3 chart and before/after discussion now use real reviewer decisions.
 
 Notes for the presenter:
 
-- The F1 upload is the manual OneDrive bridge (no premium HTTP trigger).
+- The F1 upload is the manual OneDrive bridge (no premium HTTP trigger). The
+  OneDrive trigger polls, so a new report can take **2–5 minutes** to produce a
+  receipt — upload it at the start of the demo and return to it later, or say
+  the wait out loud.
 - F2 only sends an approval for **High** cases; Medium writes `NotRequired`.
 - F2 refuses items that already have an approval status — that is the guard, not
   a bug.
+- In the new designer, expressions and token values must be committed: click
+  into the field, type, then **Tab/click away** before saving, otherwise the
+  old value comes back. This bit us during the rehearsal.
 
 ## 12. Submission checklist
 
