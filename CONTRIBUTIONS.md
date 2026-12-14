@@ -1,6 +1,6 @@
 # Contributions
 
-Team: **Bill Tucker**, **[teammate name]**
+Team: **Bill Tucker**, **Maleki Mohammadali**
 
 ## Division of work
 

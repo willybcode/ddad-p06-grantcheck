@@ -1,11 +1,10 @@
 # P06 — GrantCheck: mobility expense claims (team)
 
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
+[![CI](https://github.com/willybcode/ddad-p06-grantcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/willybcode/ddad-p06-grantcheck/actions/workflows/ci.yml)
 
-> The badge target is filled in after the repository is pushed; the workflow
-> itself is in `.github/workflows/ci.yml`.
+> Repository: <https://github.com/willybcode/ddad-p06-grantcheck> · CI: `.github/workflows/ci.yml`
 
-Members: Bill Tucker, **[teammate name]** · Version: **team**
+Members: Bill Tucker, **Maleki Mohammadali** · Version: **team**
 
 ## Current status
 
@@ -314,5 +313,5 @@ Notes for the presenter:
 - [x] Precision and R3 before/after (`output/rule_precision.csv`,
       `output/tuning_before_after.csv`)
 - [x] X4 data-quality report (`output/data_quality.html`)
-- [ ] GitHub repository pushed and CI badge pointed at it
-- [ ] Teammate name filled in at the top of this file
+- [x] GitHub repository pushed and CI badge pointed at it
+- [x] Teammate name filled in at the top of this file
