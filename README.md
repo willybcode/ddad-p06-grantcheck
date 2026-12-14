@@ -25,6 +25,8 @@ Members: Bill Codjia, **Maleki Mohammadali** · Version: **team**
 
 Detailed build instructions:
 
+- `docs/DEMO_GUIDE.md` — the full novice presenter script: preparation, exact
+  clicks, timing, fallbacks and likely questions.
 - `docs/APP_BUILD_GUIDE.md` — screens, control names, Power Fx, choice-field fixes.
 - `docs/FLOW_BUILD_GUIDE.md` — F1 file-drop/HTTP, F2 approval, F3 notification.
 - `docs/REVIEW_PACK.md` — per-case facts and the recorded review decisions.
