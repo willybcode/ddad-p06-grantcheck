@@ -3,6 +3,8 @@
 **Who this is for:** a presenter who has never seen this project before.
 Follow it literally, in order. Everything you click, type, and say is written
 down. Total time: **about 20 minutes**, plus 15 minutes of preparation.
+On a **brand-new computer**, start with Part −1 (allow 30–45 minutes; do it
+the day before, not just before the audience arrives).
 
 **The one-sentence story:**
 
@@ -12,6 +14,148 @@ down. Total time: **about 20 minutes**, plus 15 minutes of preparation.
 > into a review queue, a person judges them in an app, risky cases get an
 > extra approval, and the human decisions are fed back to make the rules
 > better."
+
+---
+
+## Part −1 — A brand-new computer (start here if nothing is installed)
+
+The project lives in **two places**, and a fresh computer reaches both from a
+browser plus one downloaded folder:
+
+1. **This computer** — the code and generated outputs, copied from GitHub.
+2. **The university's Microsoft cloud** — the app, the SharePoint list, the
+   three flows, and the OneDrive files. These already exist online; on a new
+   computer you only sign in to reach them. There is nothing to install for
+   this part.
+
+### −1.1 Install the free tools (links)
+
+| Tool | Download link | Why you need it |
+|---|---|---|
+| Web browser (Chrome or Edge) | usually preinstalled; otherwise https://www.google.com/chrome | All Microsoft and GitHub pages |
+| Git | https://git-scm.com/downloads (Windows: keep the defaults) | Downloads the project code |
+| Python 3.10 or newer | https://www.python.org/downloads/ — **Windows: tick “Add python.exe to PATH”** on the first installer screen | Runs the pipeline |
+| VS Code (recommended) | https://code.visualstudio.com | Shows code and CSV outputs nicely; File Explorer/Notepad also work |
+
+You do **not** need Microsoft Office, Power BI, or any paid licence.
+
+### −1.2 Get a copy of the project from GitHub
+
+Open **https://github.com/willybcode/ddad-p06-grantcheck** in the browser.
+Pick one way:
+
+- **With Git (preferred):** open a terminal (below) and run
+
+  ```bash
+  git clone https://github.com/willybcode/ddad-p06-grantcheck.git
+  ```
+
+- **Without Git:** green **Code ▾** button → **Download ZIP**
+  (direct link: https://github.com/willybcode/ddad-p06-grantcheck/archive/refs/heads/main.zip),
+  then unzip it somewhere you can find again (e.g. Documents). The unzipped
+  folder is the project folder.
+
+The folder must contain `main.py`, `src\`, `data\`, `output\`, `docs\`,
+`exports\`. That is the whole codebase — including the finished outputs
+(`output/cases.csv`, the database, the review export) and the submission
+packages in `exports\`.
+
+### −1.3 Open a terminal inside the project folder
+
+- **Windows:** open the project folder in File Explorer, click the address
+  bar, type `cmd`, press Enter. (Or Shift+right-click inside the folder →
+  *Open PowerShell window here*.)
+- **macOS:** Finder → right-click the folder → *New Terminal at Folder*
+  (enable it in Finder Settings → Advanced if missing). Or open Terminal and
+  `cd` to the folder.
+- **Linux:** open a terminal and `cd` to the folder.
+
+Every command below assumes you are **inside the project folder**.
+
+### −1.4 Create the Python environment and install dependencies
+
+```text
+Windows:        py -m venv .venv
+macOS/Linux:    python3 -m venv .venv
+
+Windows cmd:    .venv\Scripts\activate
+macOS/Linux:    source .venv/bin/activate
+
+python -m pip install -r requirements.txt
+python --version        → expect Python 3.10 or newer
+```
+
+(Windows PowerShell alternative if activation is blocked:
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then
+`.\.venv\Scripts\Activate.ps1`.)
+
+From now on, commands in this guide are written in the macOS/Linux form
+`.venv/bin/python main.py …`. On Windows replace that prefix with
+`python main.py …` (after activation) or `.venv\Scripts\python.exe main.py …`.
+
+### −1.5 Add the Gemini API key (only for a full live pipeline run)
+
+The exchange-rate API needs no key, but the Gemini text reader does, and its
+cache is deliberately **not** in GitHub — so a first run on a new computer
+calls Gemini for real (a few minutes; answers are then cached locally).
+
+1. Open **https://aistudio.google.com/apikey**, sign in with a Google
+   account, click **Create API key**.
+2. In the project folder, copy the template and open it in Notepad/VS Code:
+
+   ```text
+   Windows:        copy .env.example .env
+   macOS/Linux:    cp .env.example .env
+   ```
+
+3. Set the one line that matters: `GEMINI_API_KEY=<your key>`.
+   Leave the other lines blank. **Never commit or show this file.**
+
+> **No key handy? The demo still works.** The finished outputs are already
+> in the repo (`output/cases.csv`, `flags.csv`, `project.sqlite`,
+> `data_quality.html`, `reviews_export.csv`, precision/tuning files), and
+> every app/flow step is in the browser. Use
+> `python main.py --scope team --validate-only` for a live run — validation
+> needs no API key — and present the pipeline step from the committed
+> outputs instead of re-running Gemini live.
+
+### −1.6 First run and sanity check
+
+```bash
+python main.py --scope team
+```
+
+First run takes a few minutes (it downloads exchange rates and asks Gemini
+about 60 notes). Expected tail:
+
+```
+Pipeline [team]: 66 rows, 60 accepted, 6 rejected
+Gemini extraction failures: 0
+Flags: R1=6, R2=12, R3=7, R4=6, R5=7
+Cases: 31 total, 12 High, 19 Medium
+```
+
+Then confirm `output/cases.csv` has 31 data rows (open it in VS Code or
+Excel). If this works, the local half is done.
+
+### −1.7 Sign in to the cloud half (same account everywhere)
+
+Use the university account **bcodjia@mailbox.unideb.hu** (keep your phone
+nearby in case of an authenticator prompt). Open each link once and confirm
+it loads — this completes Part 0's tab setup:
+
+| Link | What it is | You should see |
+|---|---|---|
+| https://github.com/willybcode/ddad-p06-grantcheck | code + exports + CI badge | README with a green CI badge |
+| https://make.powerapps.com → **Apps** → **P06 Review App** → **Play** (⋯ menu also has Play) | the review app | case list; click **Allow** if asked for data access |
+| https://make.powerautomate.com → **My flows** | the three flows | F1 “When a file is created…”, `P06_F2_Request_Approval`, `P06 F3 Resolved Case Notification`, all enabled |
+| https://make.powerautomate.com → **Approvals** | approval inbox | **Received** tab (where you will approve in Step 6) |
+| https://unidebhu-my.sharepoint.com/personal/bcodjia_mailbox_unideb_hu/Lists/P06%20Review%20Queue/AllItems.aspx | the review queue | 31 cases |
+| https://unidebhu-my.sharepoint.com/personal/bcodjia_mailbox_unideb_hu/Documents/P06 | project files | `outbox\`, `receipts\`, `project_runs.xlsx` |
+| https://outlook.cloud.microsoft/mail | email | inbox (F3 notifications land here) |
+
+Now continue with **Part 0** below — it assumes this computer is set up and
+these tabs are open.
 
 ---
 
@@ -49,7 +193,8 @@ ls
 ```
 
 You should see `main.py`, `src/`, `data/`, `output/`, `docs/`, `exports/`.
-That folder is the whole project.
+That folder is the whole project. (On a brand-new computer, do Part −1
+first — this assumes the `.venv` from −1.4 already exists.)
 
 ### 0.3 Pre-run the pipeline (so the demo cannot hang)
 
